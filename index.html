@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Найди пару — Детская игра на память</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">🧩 Найди пару</h1>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="theme-select">Тема карточек:</label>
+          <select id="theme-select">
+            <option value="animals">🐶 Зверята</option>
+            <option value="sweets">🍓 Фрукты и сладости</option>
+            <option value="space">🚀 Космос</option>
+            <option value="dinos">🦖 Динозавры</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="level-select">Уровень:</label>
+          <select id="level-select">
+            <option value="4">👶 Малыши 3–5 лет (8 карточек)</option>
+            <option value="6" selected>🎒 Школьники 6–9 лет (12 карточек)</option>
+            <option value="8">🏆 Чемпионы (16 карточек)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">Ходы:</span>
+          <span id="moves-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Время:</span>
+          <span id="timer" class="stat-value">00:00</span>
+        </div>
+        <button id="restart-btn" class="btn btn-restart" type="button">🔄 Начать заново</button>
+      </div>
+    </header>
+
+    <main class="board-container">
+      <div id="game-board" class="game-board" aria-label="Игровое поле"></div>
+    </main>
+  </div>
+
+  <!-- Окно поздравления с победой -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-content">
+      <div class="win-emoji">🎉🏆🎈</div>
+      <h2 id="win-title">Ура! Победа!</h2>
+      <p class="win-text">Ты нашёл все пары!</p>
+      <div class="win-stats">
+        <p>Сделано ходов: <strong id="final-moves">0</strong></p>
+        <p>Затрачено времени: <strong id="final-time">00:00</strong></p>
+      </div>
+      <button id="play-again-btn" class="btn btn-primary" type="button">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
